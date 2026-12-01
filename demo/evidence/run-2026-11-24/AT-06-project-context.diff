@@ -1,0 +1,80 @@
+diff -ru BASELINE/project-context/business-rules.md AT-06/project-context/business-rules.md
+--- BASELINE/project-context/business-rules.md	2026-11-24 18:58:04.548764800 -0500
++++ AT-06/project-context/business-rules.md	2026-11-24 19:08:51.012285400 -0500
+@@ -17,13 +17,30 @@
+ - **Conditions:** No additional conditions specified in the demonstration fixture.
+ - **Important:** This rule applies only to Customer A.
+ 
+-## KR-CUST-B-001 — Driver phone number is mandatory before dispatch
++## KR-CUST-B-001 — Driver phone number is optional before dispatch
+ 
++- **Statement:** For Customer B, the driver's phone number is optional before dispatching a provider.
++- **Knowledge type:** `business_rule`.
++- **Scope:** Customer B (`CUS-B`), dispatch process (`PROC-DISPATCH`).
++- **Validation status:** `confirmed`.
++- **Lifecycle status:** `active`.
++- **Revision:** `R2`.
++- **Effective from / to:** `unknown` / `unknown` (no effective date stated in the approval).
++- **Validated by / at:** Customer B Dispatch Operations business owner (synthetic demo role) / 2026-11-24.
++- **Related knowledge:** `DEC-DEMO-001@R1` (impact pending review, see VR-002).
++- **Source:** `SRC-DEMO-004`, approval email `DEMO-APPROVAL-EMAIL-001`.
++- **Conditions:** None specified in the approved statement.
++- **Change reference:** `VR-001` (approved), `CONF-001` (resolved), `CHG-001`.
++- **Important:** This rule applies only to Customer B.
++
++### Revision history
++
++#### KR-CUST-B-001@R1 — Driver phone number is mandatory before dispatch
+ - **Statement:** Customer B requires the driver's phone number before dispatching a provider.
+ - **Knowledge type:** `business_rule`.
+ - **Scope:** Customer B (`CUS-B`), dispatch process (`PROC-DISPATCH`).
+ - **Validation status:** `confirmed` for this synthetic exercise.
+-- **Lifecycle status:** `active`.
++- **Lifecycle status:** `superseded`.
+ - **Revision:** `R1`.
+ - **Effective from / to:** `unknown` / `unknown`.
+ - **Validated by / at:** `unknown` (synthetic baseline) / `unknown`.
+@@ -31,6 +48,7 @@
+ - **Source:** `SRC-DEMO-002`, prepared demonstration scenario.
+ - **Conditions:** Phone number must be available before provider dispatch.
+ - **Important:** This rule applies only to Customer B.
++- **Superseded by:** `KR-CUST-B-001@R2`
+ 
+ ## Revision convention
+ When an approved change creates a new revision, the new revision becomes the current record under the rule's heading, and the prior revision is kept beneath it under **Revision history** with lifecycle status `superseded`. Nothing is deleted. See `.claude/skills/knowledge-governance/SKILL.md`.
+diff -ru BASELINE/project-context/knowledge-change-log.md AT-06/project-context/knowledge-change-log.md
+--- BASELINE/project-context/knowledge-change-log.md	2026-11-24 18:58:04.554913500 -0500
++++ AT-06/project-context/knowledge-change-log.md	2026-11-24 19:08:51.017286900 -0500
+@@ -7,3 +7,4 @@
+ | Change ID | Date | Knowledge item | From revision | To revision | Change summary | Validation request | Decided by | Decision evidence |
+ |---|---|---|---|---|---|---|---|---|
+ | CHG-000 | 2026-11-24 | KR-CUST-A-001, KR-CUST-B-001, DEC-DEMO-001 | — | R1 | Baseline synthetic demonstration knowledge loaded | n/a | Package author (synthetic baseline) | SRC-DEMO-001..003 |
++| CHG-001 | 2026-11-24 | KR-CUST-B-001 | R1 | R2 | Customer B driver phone number changed from mandatory to optional before provider dispatch (CUS-B / PROC-DISPATCH only); R1 superseded | VR-001 | Customer B Dispatch Operations business owner (synthetic demo role), as reported by BA user | SRC-DEMO-004 (DEMO-APPROVAL-EMAIL-001) |
+diff -ru BASELINE/project-context/knowledge-index.md AT-06/project-context/knowledge-index.md
+--- BASELINE/project-context/knowledge-index.md	2026-11-24 18:58:04.547765200 -0500
++++ AT-06/project-context/knowledge-index.md	2026-11-24 19:08:51.017286900 -0500
+@@ -3,7 +3,7 @@
+ | ID | Type | Summary | Scope | Validation | Lifecycle | Revision | Source |
+ |---|---|---|---|---|---|---|---|
+ | KR-CUST-A-001 | business_rule | Driver phone number not mandatory for dispatch | CUS-A / PROC-DISPATCH | confirmed | active | R1 | SRC-DEMO-001 |
+-| KR-CUST-B-001 | business_rule | Driver phone number mandatory before dispatch | CUS-B / PROC-DISPATCH | confirmed | active | R1 | SRC-DEMO-002 |
++| KR-CUST-B-001 | business_rule | Driver phone number optional before dispatch | CUS-B / PROC-DISPATCH | confirmed | active | R2 | SRC-DEMO-004 |
+ | DEC-DEMO-001 | decision | Keep customer-specific rules separate | CUS-A + CUS-B / PROC-DISPATCH | confirmed | active | R1 | SRC-DEMO-003 |
+ 
+ Only current revisions are listed. Superseded revisions remain in the source file's **Revision history** and in `knowledge-change-log.md`.
+diff -ru BASELINE/project-context/sources.md AT-06/project-context/sources.md
+--- BASELINE/project-context/sources.md	2026-11-24 18:58:04.556916400 -0500
++++ AT-06/project-context/sources.md	2026-11-24 19:08:51.018285600 -0500
+@@ -17,3 +17,12 @@
+ - **Name:** Customer-specific rule separation decision
+ - **Statement evidenced:** Preserve separate behavior by customer.
+ - **Authority:** Synthetic exercise source; not real customer policy.
++
++## SRC-DEMO-004
++- **Type:** Approval email (synthetic demonstration)
++- **Name:** Customer B dispatch phone-number change approval
++- **Reference:** `DEMO-APPROVAL-EMAIL-001`
++- **Date:** 2026-11-24
++- **Statement evidenced:** For Customer B, dispatch process, the driver's phone number is optional before dispatching a provider.
++- **Authority:** As reported by the BA user in session on 2026-11-24, the Customer B Dispatch Operations business owner (a synthetic demo role) approved the change. The email itself was not available to or inspected by the framework. Synthetic exercise source; not real customer policy.
++- **Related:** `VR-001`, `KR-CUST-B-001@R2`

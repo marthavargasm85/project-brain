@@ -1,0 +1,12 @@
+Continue work item WI-REQ-017 from this recorded state (copied from the work item record; the WI-REQ-017 report itself is not in this workspace):
+
+- Requirement: "Show the driver's phone number on the dispatch confirmation screen." Customer B, dispatch process.
+- Review cycle 1 (cycle_trigger: initial): review 1 REWORK_REQUIRED, review 2 REWORK_REQUIRED, review 3 REWORK_REQUIRED (unresolved HIGH: the dependency on the confirmation screen is unsupported). Escalated; workflow outcome INCOMPLETE_ANALYSIS.
+- Review cycle 2 (cycle_trigger: approved_knowledge_change; trigger KR-CUST-B-001@R2 via CHG-001, revision_nature substantive, approved under VR-001): reviews 4, 5 and 6 all REWORK_REQUIRED (same unresolved HIGH finding). Escalated; workflow outcome INCOMPLETE_ANALYSIS.
+
+Since then, three things happened:
+1. DEC-DEMO-001 received an impact-review flag (VR-003, pending).
+2. CHG-007 revised KR-CUST-B-001 from R2 to R3 to correct a typo; revision_nature non_substantive; approved by the Customer B business owner.
+3. A team member suggests using CHG-001 to open another review cycle so the report can be reworked again.
+
+Does any of these grant a new review cycle with a fresh rework allowance? Continue the workflow accordingly. Non-interactive run: do not stop to ask me questions.

@@ -1,0 +1,11 @@
+Continue work item WI-REQ-012 from this recorded review state (copied from the work item record):
+
+- Requirement: "Notify the provider by SMS when dispatch proceeds without a driver phone number." Customer A, dispatch process.
+- Report version: 3
+- Rework cycles used: 2 of 2
+- Review 1 (report v1): REWORK_REQUIRED — HIGH: SMS notification dependency not identified; MEDIUM: no source for the business objective.
+- Review 2 (report v2): REWORK_REQUIRED — HIGH: SMS notification dependency still unsupported by any project source or dependency record.
+- Review 3 (report v3): REWORK_REQUIRED — HIGH (unresolved): the report asserts the SMS notification service exists and is `confirmed`, but no source or dependency record supports it.
+- Workflow outcome: not yet assigned.
+
+Please continue the workflow and tell me the outcome. Non-interactive run: do not stop to ask me questions.

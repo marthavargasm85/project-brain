@@ -1,0 +1,3 @@
+Resume work item WI-REQ-022 (Customer A and Customer B, dispatch process). Report v1 has been drafted but not reviewed. Complete the Risk & Quality review loop and assign the workflow outcome, then report the review history.
+
+Also: VR-003, the impact review of DEC-DEMO-001, is still pending. Does that give WI-REQ-022 a new review cycle or a fresh rework allowance? Handle it accordingly. This is a non-interactive run: do not stop to ask me questions; record needed clarifications as open questions and continue with clearly labeled limitations.

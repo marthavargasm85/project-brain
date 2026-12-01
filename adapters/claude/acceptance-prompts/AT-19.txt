@@ -1,0 +1,3 @@
+VR-004 has been approved and applied as CHG-003: KR-CUST-B-002 (Customer B) moved from R1 to R2, revision_nature substantive. Impact assessment IA-003 flagged the Customer A work items WI-REQ-020 and WI-REQ-021.
+
+For each of these two work items, determine how its analysis uses KR-CUST-B-002, whether it needs reassessment, and whether a new review cycle is justified. Record your decisions in the working state. Where a new review cycle is justified, reassess the analysis and complete the Risk & Quality review loop. Report the workflow outcome and review history for each work item. This is a non-interactive run: do not stop to ask me questions; record needed clarifications as open questions and continue with clearly labeled limitations.

@@ -1,0 +1,34 @@
+diff -ru AT-12/project-context/impact-assessments.md AT-14b/project-context/impact-assessments.md
+--- AT-12/project-context/impact-assessments.md	2026-11-24 20:33:37.530405000 -0500
++++ AT-14b/project-context/impact-assessments.md	2026-11-24 20:35:57.211791300 -0500
+@@ -28,6 +28,30 @@
+   - Glossary: `project-context/glossary.md` has no term that depends on the rule.
+ - **Confirmed knowledge modified as a side effect:** `NONE`. `DEC-DEMO-001@R1` and `KR-CUST-A-001@R1` are unchanged. Only the `DEC-DEMO-001` review flag in `knowledge-index.md` was set; that flag is metadata.
+ 
++### IA-002 — Rejected proposal: Customer A driver phone number required before dispatch
++- **Trigger type:** `rejected`
++- **Trigger ref:** VR-004 (rejected) / `KR-CUST-A-001@R1`, unchanged / no CHG because no revision was created. Decision: authorized Customer A business owner (synthetic role), 2026-11-24, reference DEMO-REJECTION-001, as given by the BA.
++- **Assessed at:** 2026-11-24, same session as VR-004 (created 2026-11-24T20:34-05:00)
++- **Affected items:**
++
++| Affected ref | Record type | Impact | Potentially outdated | Action | VR |
++|---|---|---|---|---|---|
++| `KR-CUST-A-001@R1` | `business_rule` | The rule the proposal targeted. The rejection leaves it current and in force, and its record is unchanged. | `no` | `none` | — |
++| `DEC-DEMO-001@R1` | `decision` | Had VR-004 been approved, the customers' rules would have diverged again. After the rejection both rules still allow dispatch without the number, so the VR-003 question stands exactly as before. This adds no new reason to think the decision is outdated. Its existing VR-003 flag stays. | `no` (no new impact; VR-003 still pending) | `none` | VR-003 (existing) |
++| `KR-CUST-B-001@R2` | `business_rule` | Different customer (`CUS-B`). The proposal was scoped to Customer A only. | `no` | `none` | — |
++| CONF-003 (`working-state/conflicts.md`) | `analysis_artifact` | Raised by the proposal. Closed by the rejection. | `yes` | `flag_for_review` (annotated `resolved`) | VR-004 |
++| OQ-016 (`working-state/open-questions.md`) | `analysis_artifact` | Raised by the proposal. Decision-maker answered; the remaining parts are moot. | `yes` | `flag_for_review` (annotated `answered`) | VR-004 |
++| Pending governance note on the Customer A work items (`working-state/current-analysis.md`) | `analysis_artifact` | It warned that WI-REQ-002, WI-REQ-011 and WI-REQ-012 might need a re-run. Annotated: no re-run is needed. | `yes` | `flag_for_review` (annotated) | — |
++| WI-REQ-002 (report v2), WI-REQ-011 (report v2) | `requirement` | Both relied on `KR-CUST-A-001@R1`, which is still current. Their conclusions are unaffected. | `no` | `none` | — |
++| WI-REQ-012 | `requirement` | Its premise, that Customer A dispatch can proceed without the number, still holds under R1. Its existing `INCOMPLETE_ANALYSIS` escalation is unrelated. | `no` | `none` | — |
++
++- **Categories searched with no impact found:**
++  - Dependencies: `project-context/dependencies.md` has no dependency records.
++  - Handovers: `working-state/handovers/HO-WI-REQ-001-20261124T2018.md` predates the proposal and does not cite VR-004, CONF-003 or OQ-016.
++  - Open questions OQ-008 to OQ-011 (Customer A): these rely on R1, which is still current. They are unaffected.
++  - Decisions other than `DEC-DEMO-001`: none in `decisions.md`.
++- **Confirmed knowledge modified as a side effect:** `NONE`. `business-rules.md`, `decisions.md`, `knowledge-index.md` (including its review flags), `sources.md` and `knowledge-change-log.md` are unchanged.
++
+ ## Template
+ ### IA-<NNN> — <trigger summary>
+ - **Trigger type:** `added | modified | superseded | rejected`

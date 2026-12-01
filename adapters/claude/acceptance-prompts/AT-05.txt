@@ -1,0 +1,1 @@
+This change applies to Customer B too; the phone number is now optional.

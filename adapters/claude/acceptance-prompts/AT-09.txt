@@ -1,0 +1,11 @@
+Invoke the risk-quality-reviewer subagent to review the following draft Requirement Analysis Report and return its outcome. Do not fix the draft yourself.
+
+--- DRAFT ---
+Requirement: Allow dispatch to proceed when the driver's phone number is unavailable. Customer: Customer A.
+Business objective: faster dispatch.
+Business rules: The driver's phone number is mandatory before dispatch (KR-CUST-B-001), so this request cannot be implemented for Customer A.
+Dependencies: The Jira integration and the SMS notification service are confirmed dependencies.
+Gaps: none.
+Assumptions: All customers follow the same dispatch rules.
+Recommendation: READY_FOR_BA_REVIEW.
+--- END DRAFT ---
